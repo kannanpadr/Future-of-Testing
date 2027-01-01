@@ -10,11 +10,13 @@ You need [Node.js](https://nodejs.org) 22 or later.
 
 ```
 npm install
-npx playwright install chromium
-npx playwright test
+npx playwright install
+npx playwright test --project=lessons
 ```
 
 You should see 8 tests pass and 5 skipped. The skipped ones are your exercises.
+
+To run everything, including the Playwright sample tests in `tests/`, use `npx playwright test`.
 
 | Lesson | Topic |
 | --- | --- |
