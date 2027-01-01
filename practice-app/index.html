@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Practice Shop</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin: .75rem 0; }
+    li { margin: .5rem 0; }
+    [role=alert] { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Practice Shop</h1>
+
+  <form id="login">
+    <h2>Sign in</h2>
+    <label>Username <input name="username" autocomplete="off"></label>
+    <label>Password <input name="password" type="password"></label>
+    <button>Sign in</button>
+    <p role="alert" id="error"></p>
+  </form>
+
+  <section id="shop" hidden>
+    <h2>Products</h2>
+    <p id="loading">Loading products…</p>
+    <ul id="products" aria-label="Products"></ul>
+    <p>Items in cart: <span data-testid="cart-count">0</span></p>
+    <button id="logout">Sign out</button>
+  </section>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let cart = 0;
+
+    $('login').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      if (form.get('username') !== 'student' || form.get('password') !== 'learn123') {
+        $('error').textContent = 'Wrong username or password';
+        return;
+      }
+      $('error').textContent = '';
+      $('login').hidden = true;
+      $('shop').hidden = false;
+      const products = await (await fetch('/api/products')).json();
+      $('loading').hidden = true;
+      $('products').replaceChildren(...products.map((product) => {
+        const item = document.createElement('li');
+        const button = document.createElement('button');
+        button.textContent = 'Add to cart';
+        button.addEventListener('click', () => {
+          cart += 1;
+          document.querySelector('[data-testid=cart-count]').textContent = cart;
+        });
+        item.append(`${product.name} ₹${product.price} `, button);
+        return item;
+      }));
+    });
+
+    $('logout').addEventListener('click', () => location.reload());
+  </script>
+</body>
+</html>
