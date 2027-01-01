@@ -1,16 +1,25 @@
 {
   "name": "future-of-testing",
-  "private": true,
-  "scripts": {
-    "app": "node practice-app/server.js",
-    "test": "playwright test",
-    "test:ui": "playwright test --ui",
-    "report": "playwright show-report",
-    "typecheck": "tsc --noEmit"
+  "version": "1.0.0",
+  "description": "Playwright Learning",
+  "homepage": "https://github.com/kannanpadr/Future-of-Testing#readme",
+  "bugs": {
+    "url": "https://github.com/kannanpadr/Future-of-Testing/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kannanpadr/Future-of-Testing.git"
+  },
+  "license": "ISC",
+  "author": "Kannan {",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {},
+  "dependencies": {
+    "playwright": "^1.66.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
-    "@types/node": "^22.20.8",
-    "typescript": "^7.1.2"
+    "@types/node": "^26.6.12"
   }
 }
